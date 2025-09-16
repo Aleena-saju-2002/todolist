@@ -68,7 +68,11 @@ ol{
   padding:0;
 
 }li {
-  font-size: 2rem;
+  
+    height: 20px;
+    width: 791px;
+    margin-left: 328px;
+  font-size: 1.3rem;
   font-weight: bold;
   padding: 15px;
   background-color: rgb(250, 246, 246);
@@ -90,12 +94,15 @@ ol{
 
 
 .delete-button,.move-button{
-  padding: 8px 12px;
-  font-size: 1.4rem;
-  margin-left: 10px;
+       padding: 7px 12px;
+    font-size: 15px;
+    margin-left: 9px;
 
 }
 .edit-button {
+     padding: 7px 12px;
+    font-size: 15px;
+    margin-left: 9px;
   background: linear-gradient(135deg, #f39c12, #f1c40f);
 }
 .edit-button:hover {

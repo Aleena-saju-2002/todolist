@@ -1,4 +1,4 @@
-import React,{useState} from 'react'
+import React,{useState,useEffect} from 'react'
 
 
 function ToDoList(){
@@ -6,7 +6,12 @@ function ToDoList(){
   const [newTask,setnewTask]=useState('')
   const [editIndex, setEditIndex] = useState(null);
   const [editText, setEditText] = useState('');
-
+ useEffect(() => {
+  const savedTasks = localStorage.getItem('tasks');
+  if (savedTasks) {
+    setTasks(JSON.parse(savedTasks));
+  }
+}, []);
 
   function handelInputChange(event){
       setnewTask(event.target.value)
@@ -15,6 +20,8 @@ function ToDoList(){
   function addtask(){
     if(newTask.trim() !== ""){
 setTasks(t=>[...t,newTask]);
+console.log(tasks)
+localStorage.setItem('tasks',JSON.stringify(tasks))
     setnewTask("")
     }
     
@@ -22,7 +29,8 @@ setTasks(t=>[...t,newTask]);
 
   function deletetask(index){
     const updatedTasks=tasks.filter((_,i)=>i !==index)
-setTasks(updatedTasks);
+    setTasks(updatedTasks);
+    localStorage.setItem('tasks',JSON.stringify(updatedTasks))
 
   }
 
@@ -31,6 +39,7 @@ setTasks(updatedTasks);
       const updatedTasks=[...tasks];
       [updatedTasks[index],updatedTasks[index-1]]=[updatedTasks[index-1],updatedTasks[index]]
       setTasks(updatedTasks)
+       localStorage.setItem('tasks',JSON.stringify(updatedTasks))
     }
   }
 
@@ -39,6 +48,7 @@ setTasks(updatedTasks);
       const updatedTasks=[...tasks];
       [updatedTasks[index],updatedTasks[index+1]]=[updatedTasks[index+1],updatedTasks[index]]
       setTasks(updatedTasks)
+      localStorage.setItem('tasks',JSON.stringify(updatedTasks))
     }
   }
 
@@ -51,13 +61,20 @@ setTasks(updatedTasks);
     const updatedTasks = [...tasks];
     updatedTasks[index] = editText;
     setTasks(updatedTasks);
+     localStorage.setItem('tasks',JSON.stringify(updatedTasks))
     setEditIndex(null);
     setEditText('');
   }
+  // function clearbutton(){
+     
+  //   setTasks([])
+  //    localStorage.setItem('tasks',JSON.stringify(tasks))
+  // }
 
 return(<div className='to-do-list'>
 <h1> To-Do-List</h1>
 <div>
+{/* <button onClick={clearbutton}>Clear</button> */}
   <input
      type="text"
      placeholder="Enter a task..."
